@@ -34,6 +34,11 @@ for (const post of posts) {
   if (typeof post !== "string") {
     throw new Error("every entry in the posts array must be a URL string");
   }
+  // Each entry must be an X post address, so a typo in POSTS.json is
+  // caught here instead of being refused by the house at submit time.
+  if (!/^https:\/\/(www\.|mobile\.)?(x|twitter)\.com\/[^/]+\/status\/\d+$/.test(post)) {
+    throw new Error(`not an X post address: ${post}`);
+  }
 }
 
 // Fixed key order and fixed indentation: the same input always yields
